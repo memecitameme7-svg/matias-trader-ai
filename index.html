@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0b1220">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Matías Trader AI">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="icon-192.png">
+  <title>MATÍAS TRADER AI</title>
+  <style>
+    :root{color-scheme:dark;--bg:#080e19;--panel:#111c2d;--muted:#93a4bb;--line:#25344a;--green:#43d39e;--blue:#78a9ff}
+    *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#172943 0,#080e19 55%);color:#f4f7fb;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;padding:env(safe-area-inset-top) 16px calc(24px + env(safe-area-inset-bottom))}
+    main{max-width:680px;margin:0 auto}.top{display:flex;align-items:center;gap:12px;padding:22px 0 18px}.logo{width:48px;height:48px;border-radius:15px;background:#162a43;display:grid;place-items:center;border:1px solid #315071}.logo img{width:38px;height:38px}.eyebrow{font-size:11px;letter-spacing:1.6px;color:#9fb3cc}.title{font-weight:800;font-size:19px;margin-top:3px}.status{margin-left:auto;border:1px solid #755d2b;background:#302714;color:#ffd67a;border-radius:30px;padding:7px 10px;font-size:11px;white-space:nowrap}
+    .hero,.card{background:linear-gradient(145deg,#14243a,#101a2a);border:1px solid var(--line);border-radius:20px;padding:18px;margin:12px 0;box-shadow:0 10px 28px #0003}.hero small,.muted{color:var(--muted)}.money{font-size:36px;font-weight:800;letter-spacing:-1px;margin:8px 0}.sub{font-size:13px;color:var(--muted)}.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.metric{background:#0b1422;border:1px solid #23334a;border-radius:15px;padding:14px}.metric span{font-size:12px;color:var(--muted)}.metric strong{display:block;font-size:19px;margin-top:7px}.section{font-size:15px;font-weight:750;margin:20px 2px 10px}.row{display:flex;justify-content:space-between;gap:10px;padding:11px 0;border-bottom:1px solid #26354a;font-size:13px}.row:last-child{border:0}.row span:first-child{color:var(--muted)}.pill{font-size:11px;padding:5px 8px;border-radius:20px;background:#1c2b40;color:#bcd3f3}.notice{border-left:3px solid #e3b653;background:#2b2417;padding:13px;border-radius:10px;color:#f4d99a;font-size:12px;line-height:1.5}.btn{width:100%;border:1px solid #355174;background:#1b3555;color:#eaf3ff;padding:14px;border-radius:14px;font-weight:700;font-size:14px;margin-top:10px}.btn:active{transform:scale(.99)}footer{text-align:center;color:#71839b;font-size:11px;padding:20px 0}.green{color:var(--green)}@media(min-width:560px){.hero{padding:24px}.money{font-size:44px}}
+  </style>
+</head>
+<body>
+<main>
+  <header class="top">
+    <div class="logo"><img src="icon-192.png" alt=""></div>
+    <div><div class="eyebrow">SOLANA PAPER TRADING</div><div class="title">MATÍAS TRADER AI</div></div>
+    <div class="status">● DEMO</div>
+  </header>
+  <section class="hero">
+    <small>Capital virtual inicial</small>
+    <div class="money">US$ 20,00</div>
+    <div class="sub">Simulación · sin billetera · sin dinero real</div>
+  </section>
+  <div class="grid">
+    <div class="metric"><span>Máximo por compra</span><strong>US$ 5</strong></div>
+    <div class="metric"><span>Pérdida diaria límite</span><strong>US$ 1</strong></div>
+    <div class="metric"><span>Stop Loss</span><strong>5%</strong></div>
+    <div class="metric"><span>Take Profit</span><strong>10%</strong></div>
+  </div>
+  <div class="section">Estado del sistema</div>
+  <section class="card">
+    <div class="row"><span>Interfaz móvil</span><b class="green">Lista</b></div>
+    <div class="row"><span>Mercado</span><b>Solana</b></div>
+    <div class="row"><span>Motor de simulación en la nube</span><b>Sin conectar</b></div>
+    <div class="row"><span>Operaciones reales</span><b>Desactivadas</b></div>
+    <div class="row"><span>Período de prueba</span><b>14 días</b></div>
+  </section>
+  <div class="section">Antes de empezar</div>
+  <div class="notice">Esta es la aplicación móvil inicial. Todavía no está conectada a un servidor ni muestra cotizaciones u operaciones en vivo. No representa ganancias reales. Para que funcione 24/7 hay que publicar el motor de simulación en un servidor seguro y conectar esta pantalla por HTTPS.</div>
+  <button class="btn" id="installHelp">Cómo agregar al iPhone</button>
+  <button class="btn" id="refresh">Actualizar pantalla</button>
+  <footer>MATÍAS TRADER AI · Versión móvil 1.0<br>Modo seguro: solo simulación</footer>
+</main>
+<script>
+  if ("serviceWorker" in navigator) {
+    window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js").catch(()=>{}));
+  }
+  document.getElementById("installHelp").addEventListener("click",()=>{
+    alert("Cuando la app esté publicada en una dirección HTTPS: abrila en Safari, tocá Compartir y elegí “Agregar a pantalla de inicio”.");
+  });
+  document.getElementById("refresh").addEventListener("click",()=>location.reload());
+</script>
+</body></html>

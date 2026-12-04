@@ -1,0 +1,9 @@
+{
+  "name": "MATÍAS TRADER AI",
+  "short_name": "Matías Trader",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#080e19",
+  "theme_color": "#0b1220",
+  "description": "Panel móvil de simulación de trading para Solana."
+}
